@@ -62,6 +62,9 @@ legend { font-size: 1.25rem; margin-bottom: .6rem; padding: 0; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); column-gap: 1rem; }
 .posrow { display: flex; flex-wrap: wrap; gap: 0 .8rem; align-items: end; border-bottom: 1px solid var(--hair); margin-bottom: 1rem; }
 .posrow .grow { flex: 1 1 14rem; }
+.posmore { flex-basis: 100%; margin-bottom: 1rem; }
+.posmore summary { min-height: 2.2rem; }
+.field label textarea { margin-top: .3rem; font-weight: 400; }
 .posrow .num { width: 8.5rem; }
 .posrow button { margin-bottom: 1.1rem; }
 
@@ -101,11 +104,16 @@ progress::-moz-progress-bar { background: var(--green); }
 .part > h2 { font-size: 1.45rem; border-top: 5px solid var(--blue); padding-top: .7rem; }
 form:has(#general:checked) #posfield { display: none; }
 .more { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin-top: .4rem; }
+.rsvp { margin-bottom: 1rem; }
+.rsvp .field { max-width: 22rem; margin-bottom: .8rem; }
+.tag { margin-bottom: .3rem; }
+.tag b { display: inline-block; background: var(--tint); color: var(--blue); padding: .2rem .7rem; border-radius: .4rem; }
 .minebox { background: var(--tint); padding: 1.1rem; border-radius: .4rem; margin: 1.2rem 0; }
 .minebox h2 { margin-top: 0; }
 .positions > li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--hair); }
 .positions > li > div { flex: 1; min-width: 0; }
 .positions p { margin: 0; }
+.positions .when, .positions .desc { margin-top: .45rem; }
 .card .positions { margin-bottom: 1rem; border-bottom: 1px solid var(--hair); }
 .positions form { flex: none; }
 .roster { margin-top: .5rem; }
@@ -125,7 +133,7 @@ li { margin-bottom: .2rem; }
 @media (max-width: 34rem) {
   html { font-size: 118.75%; }
   .positions > li { flex-direction: column; align-items: stretch; }
-  .positions .big, .narrow .big, .narrow .aside .button, .actions .button, .actions button, .actions form { width: 100%; }
+  .rsvp button, .positions .big, .narrow .big, .narrow .aside .button, .actions .button, .actions button, .actions form { width: 100%; }
   .date { width: 3.5rem; height: 4.8rem; }
   .card, .eventhead { gap: .8rem; }
   nav .wrap { gap: 0 1.1rem; }
