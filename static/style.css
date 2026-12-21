@@ -104,6 +104,16 @@ progress::-moz-progress-bar { background: var(--green); }
 .part > h2 { font-size: 1.45rem; border-top: 5px solid var(--blue); padding-top: .7rem; }
 form:has(#general:checked) #posfield { display: none; }
 .more { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin-top: .4rem; }
+.month { border-top: 1px solid var(--hair); }
+.month:last-of-type { border-bottom: 1px solid var(--hair); }
+.month > summary { display: flex; align-items: center; gap: .9rem; min-height: 3.6rem; padding: .7rem .6rem; list-style: none; color: var(--ink); }
+.month > summary::-webkit-details-marker { display: none; }
+.month > summary::before { content: ''; flex: none; width: .75rem; height: .75rem; margin: 0 .25rem; border: solid var(--blue); border-width: 0 .22rem .22rem 0; transform: rotate(-45deg); }
+.month[open] > summary::before { transform: rotate(45deg); }
+.month > summary:hover, .month[open] > summary { background: var(--tint); }
+.month > summary b { font-size: 1.2rem; }
+.month > summary small { display: block; }
+.month .card:first-child { border-top: 0; }
 .rsvp { margin-bottom: 1rem; }
 .rsvp .field { max-width: 22rem; margin-bottom: .8rem; }
 .tag { margin-bottom: .3rem; }
