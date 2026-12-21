@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo: Michigan Order of Malta</title>
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="static/icon-192.png">
+<link rel="stylesheet" href="static/style.css">
+<style>
+.demo { background: #16242e; color: #fff; padding: .8rem 0; font-size: .9rem; }
+.demo p { margin: 0 0 .6rem; }
+.demo button { background: #fff; color: #16242e; border-color: #fff; font-size: .85rem; padding: .4rem .6rem; min-height: 2.3rem; }
+.demo button:hover { background: var(--tint); }
+.demo .actions { margin: 0; gap: .4rem; }
+.demo .actions button { width: auto; }
+#main:focus { outline: none; box-shadow: none; }
+</style>
+</head>
+<body>
+<aside class="demo noprint" aria-label="About this demo"><div class="wrap">
+<p><b>Demo with made-up events.</b> No email is sent. Please do not type real names, emails or passwords.</p>
+<div class="actions"><button type="button" data-role="volunteer">Volunteer view</button>
+<button type="button" data-role="organizer">Organizer view</button>
+<button type="button" data-reset>Start over</button></div>
+</div></aside>
+<div id="app"><p class="wrap" style="padding-block:2rem">Loading the demo&hellip;</p></div>
+<noscript><p class="wrap">This demo needs JavaScript turned on.</p></noscript>
+<script src="static/app.js"></script>
+<script type="module" src="static/demo.js"></script>
+</body>
+</html>
