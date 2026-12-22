@@ -164,7 +164,10 @@ li { margin-bottom: .2rem; }
   .rsvp button, .positions .big, .narrow .big, .narrow .aside .button, .actions .button, .actions button, .actions form { width: 100%; }
   .date { width: 3.5rem; height: 4.8rem; }
   .card, .eventhead { gap: .8rem; }
-  nav .wrap { gap: 0 1.1rem; }
+  /* On phones the tabs are buttons, so a second row is easy to notice. */
+  nav .wrap { gap: .4rem; padding-block: .6rem; }
+  nav a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .3rem .55rem; border: 2px solid var(--blue); border-radius: .4rem; background: #fff; font-weight: 700; font-size: .95rem; white-space: nowrap; }
+  nav a[aria-current] { background: var(--blue); color: #fff; }
 }
 .stack { margin: .4rem 0 1rem; }
 .stack th, .stack td { vertical-align: baseline; }
@@ -180,4 +183,36 @@ li { margin-bottom: .2rem; }
   .stack td { display: flex; align-items: baseline; gap: .8rem; padding: .15rem 0; border: 0; }
   .stack td::before { content: attr(data-label); flex: none; width: 6.2rem; font-weight: 700; }
 }
+/* Help page drawings: each scene shows for 4 seconds, then the next one covers it. */
+.guide { margin: 1rem 0; text-align: center; position: relative; }
+.guide svg { display: block; width: 100%; max-width: 15rem; margin: 0 auto; }
+.guide svg svg { display: inline; max-width: none; }
+.guide input { position: absolute; opacity: 0; }
+.guide label { display: inline-flex; align-items: center; min-height: 2.5rem; margin-top: .4rem; padding: .3rem 1.1rem; border: 2px solid var(--blue); border-radius: .4rem; color: var(--blue); cursor: pointer; }
+.guide input:checked ~ label { background: var(--blue); color: #fff; }
+.guide input:not(:checked) ~ label .on, .guide input:checked ~ label .off { display: none; }
+.guide input:focus-visible ~ label { outline: 4px solid var(--gold); outline-offset: 2px; }
+.scenes > g { opacity: 0; }
+.of6 .scenes > g { animation: scene6 24s linear infinite; }
+.of4 .scenes > g { animation: scene4 16s linear infinite; }
+.of6 .scenes > :nth-child(1) { animation-delay: -24s; }
+.of6 .scenes > :nth-child(2) { animation-delay: -20s; }
+.of6 .scenes > :nth-child(3) { animation-delay: -16s; }
+.of6 .scenes > :nth-child(4) { animation-delay: -12s; }
+.of6 .scenes > :nth-child(5) { animation-delay: -8s; }
+.of6 .scenes > :nth-child(6) { animation-delay: -4s; }
+.of4 .scenes > :nth-child(1) { animation-delay: -16s; }
+.of4 .scenes > :nth-child(2) { animation-delay: -12s; }
+.of4 .scenes > :nth-child(3) { animation-delay: -8s; }
+.of4 .scenes > :nth-child(4) { animation-delay: -4s; }
+.tap { fill: var(--gold); fill-opacity: .35; stroke: #b45f00; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: tap 1.3s ease-in-out infinite; }
+.glow { fill: none; stroke: #b45f00; stroke-width: 3; }
+.guide input:checked ~ svg * { animation-play-state: paused; }
+@keyframes scene6 { 0%, 18.2% { opacity: 1; } 18.21%, 100% { opacity: 0; } }
+@keyframes scene4 { 0%, 27.3% { opacity: 1; } 27.31%, 100% { opacity: 0; } }
+.tap.wide { fill: none; animation-name: tap-wide; }
+@keyframes tap-wide { 0%, 100% { transform: scale(1); } 50% { transform: scale(.94); stroke-width: 5; } }
+@keyframes tap { 0%, 100% { transform: scale(1); } 50% { transform: scale(.72); } }
+/* People who ask their device for less motion get the written steps only. */
+@media (prefers-reduced-motion: reduce) { .guide { display: none; } }
 @media print { .noprint, nav, footer, .top, .notice, .warn, .minebox, .positions form { display: none !important; } html { font-size: 100%; } }
