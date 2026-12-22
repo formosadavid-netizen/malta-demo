@@ -1,6 +1,7 @@
 // Extras only: signing in and signing up work without this file.
 function enhance() {
-  for (const el of document.querySelectorAll('[data-add],[data-remove],[data-print]')) el.hidden = false;
+  for (const el of document.querySelectorAll('[data-add],[data-remove],[data-print],[data-all]')) el.hidden = false;
+  document.querySelectorAll('[data-pick]').forEach(tally);
 
   for (const input of document.querySelectorAll('input[type=password]')) {
     const label = document.createElement('label');
@@ -13,6 +14,21 @@ function enhance() {
   }
 }
 enhance();
+
+// "Select everyone" and the running count on the Email people page.
+function tally(area) {
+  const boxes = [...area.querySelectorAll('[name=to]')], on = boxes.filter((b) => b.checked).length;
+  const all = area.querySelector('[data-all] input');
+  all.checked = on === boxes.length;
+  all.indeterminate = on > 0 && on < boxes.length;
+  area.querySelector('[data-count]').textContent = `${on} of ${boxes.length} selected`;
+}
+document.addEventListener('change', (e) => {
+  const area = e.target.closest('[data-pick]');
+  if (!area) return;
+  if (e.target.closest('[data-all]')) for (const b of area.querySelectorAll('[name=to]')) b.checked = e.target.checked;
+  tally(area);
+});
 
 document.addEventListener('click', (e) => {
   if (e.target.matches('[data-print]')) window.print();
