@@ -118,7 +118,13 @@ progress::-moz-progress-bar { background: var(--green); }
 .jump a { padding: .4rem 0; font-weight: 700; }
 .part { margin-bottom: 2.4rem; scroll-margin-top: 1rem; }
 .part > h2 { font-size: 1.45rem; border-top: 5px solid var(--blue); padding-top: .7rem; }
-form:has(#general:checked) #posfield { display: none; }
+form:has(#general:checked) #posfield, form:has(#norepeat:checked) #timesfield { display: none; }
+#timesfield { max-width: 22rem; }
+.badge { display: inline-block; margin-left: .4rem; min-width: 1.5rem; padding: 0 .4rem; border-radius: 1rem; background: #c8102e; color: #fff; font-size: .85rem; font-weight: 700; text-align: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stats { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
+.stats b { display: block; font-size: 1.8rem; line-height: 1.2; color: var(--blue); }
+.jump > b { padding: .4rem 0; }
 .more { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin-top: .4rem; }
 .month { border-top: 1px solid var(--hair); }
 .month:last-of-type { border-bottom: 1px solid var(--hair); }
