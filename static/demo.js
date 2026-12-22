@@ -98,7 +98,8 @@ ${l.length>0&&m`<ul class="cards">${l.map(E=>m`<li class="card">${xn(E)}<div>
   <h2>${E.title}</h2>
   <p><b>${Ne(E.date)}</b><br>${Je(E)}${E.location&&m`<br>${E.location}`}</p>
   ${E.mine?m`<p class="tag"><b>Volunteering</b></p><p class="mine">Your position: ${E.mine}</p>`:m`<p class="tag"><b>Attending${Hr(E.party-1)}</b></p>`}
-  <a class="button second" href="/events/${E.id}" aria-label="See details for ${E.title}">See details</a></div></li>`)}</ul>`}
+  <div class="actions"><a class="button" href="/events/${E.id}/invite.ics" aria-label="Add ${E.title} to my calendar">Add to my calendar</a>
+  <a class="button second" href="/events/${E.id}" aria-label="See details for ${E.title}">See details</a></div></div></li>`)}</ul>`}
 <p class="more"><a class="button" href="/events">See all events</a></p>
 ${T.length>0&&m`<h2>Where you have helped</h2><ul class="lines">${T.map(E=>m`<li><b>${E.title}</b><br>${Ne(E.date)}, ${E.mine}</li>`)}</ul>`}`,Xr=({e:r,positions:l,roster:T,attendees:E,user:f,others:c,open:I,ended:C,mailOn:W})=>{let H=!!f.is_admin;return m`<p><a href="/events">Back to all events</a></p>
 <div class="eventhead">${xn(r)}<div><h1>${r.title}</h1>
@@ -174,7 +175,7 @@ ${r.length?m`<ul class="lines">${r.map(T=>m`<li><b>${T.subject}</b><br>To ${T.to
 <span class="${T.status==="failed"?"bad":""}">${Si[T.status]}</span>, ${new Intl.DateTimeFormat("en-US",{timeZone:l,dateStyle:"medium",timeStyle:"short"}).format(T.created_at)}
 ${T.error&&m`<br><small>${T.error}</small>`}
 <details><summary>Read message</summary><p class="mailbody">${T.kind==="password"?"Hidden, because it contains a private password link.":T.body}</p>${T.ics&&m`<a href="/emails/${T.id}/invite.ics">Open the attached calendar file</a>`}</details></li>`)}</ul>`:m`<p class="empty">No emails yet.</p>`}`,Zr=()=>m`<div class="narrow"><h1>Help</h1>
-<h2>How to volunteer</h2><ol><li>Open <b>Events</b> and look under <b>Volunteer</b>. Press a month to see its events.</li><li>Press <b>Sign me up</b> next to the job you would like.</li><li>We email you a calendar invitation. Open the attachment to add it to your calendar.</li><li>We email you a reminder two days before the event.</li></ol>
+<h2>How to volunteer</h2><ol><li>Open <b>Events</b> and look under <b>Volunteer</b>. Press a month to see its events.</li><li>Press <b>Sign me up</b> next to the job you would like.</li><li>We email you a calendar invitation. Open the attachment to add it to your calendar.</li><li>You can also press <b>Add to my calendar</b> on the event or on <b>My sign-ups</b>, then open the file it downloads.</li><li>We email you a reminder two days before the event.</li></ol>
 <h2>How to RSVP</h2><p>Open <b>Events</b> and look under <b>Upcoming events</b>. Choose how many guests you are bringing, then press <b>RSVP: I plan to attend</b>. To change your number later, open the event again.</p>
 <h2>If your plans change</h2><p>Open <b>My sign-ups</b>, choose the event, then press <b>I can no longer come</b> or <b>I can no longer attend</b>.</p>
 <h2>Put this on an iPhone or iPad</h2><ol><li>Open this page in Safari.</li><li>Tap the Share button (a square with an arrow pointing up). You may need to tap the three dots first.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
