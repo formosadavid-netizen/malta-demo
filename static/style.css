@@ -195,6 +195,24 @@ li { margin-bottom: .2rem; }
   .stack td { display: flex; align-items: baseline; gap: .8rem; padding: .15rem 0; border: 0; }
   .stack td::before { content: attr(data-label); flex: none; width: 6.2rem; font-weight: 700; }
 }
+/* Member directory */
+.search { display: flex; flex-wrap: wrap; align-items: end; gap: 0 .8rem; }
+.search .field { flex: 1 1 14rem; }
+.search button { margin-bottom: 1.1rem; }
+.faces { list-style: none; padding: 0; margin: 0; }
+.faces li { margin: 0; border-top: 1px solid var(--hair); }
+.faces a { display: flex; align-items: center; gap: 1rem; padding: .8rem .3rem; color: var(--ink); text-decoration: none; }
+.faces a:hover { background: var(--tint); }
+.faces a b { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
+.faces a > span:last-child { min-width: 0; }
+.face { display: block; border-radius: .4rem; background: var(--tint); }
+.face.small { flex: none; width: 4.2rem; height: 4.2rem; object-fit: cover; object-position: 50% 25%; }
+span.face.small { display: flex; align-items: center; justify-content: center; color: var(--blue); font-weight: 700; font-size: 1.3rem; }
+.face.large { max-width: min(100%, 18rem); max-height: 22rem; margin-bottom: 1rem; }
+.entry { margin: 0 0 1rem; }
+.entry > div { padding: .6rem 0; border-top: 1px solid var(--hair); }
+.entry dt { font-weight: 700; }
+.entry dd { margin: 0; overflow-wrap: anywhere; }
 /* Help page drawings: each scene shows for 4 seconds, then the next one covers it. */
 .guide { margin: 1rem 0; text-align: center; position: relative; }
 .guide svg { display: block; width: 100%; max-width: 15rem; margin: 0 auto; }
@@ -228,3 +246,5 @@ li { margin-bottom: .2rem; }
 /* People who ask their device for less motion get the written steps only. */
 @media (prefers-reduced-motion: reduce) { .guide { display: none; } }
 @media print { .noprint, nav, footer, .top, .notice, .warn, .minebox, .positions form { display: none !important; } html { font-size: 100%; } }
+input[type=file] { padding: .4rem; }
+::file-selector-button { font: inherit; font-weight: 700; margin-right: .7rem; padding: .35rem .8rem; border: 2px solid var(--blue); border-radius: .4rem; background: #fff; color: var(--blue); cursor: pointer; }
