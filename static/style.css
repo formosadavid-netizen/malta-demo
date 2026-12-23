@@ -195,6 +195,21 @@ li { margin-bottom: .2rem; }
   .stack td { display: flex; align-items: baseline; gap: .8rem; padding: .15rem 0; border: 0; }
   .stack td::before { content: attr(data-label); flex: none; width: 6.2rem; font-weight: 700; }
 }
+.blockrow { border: 1px solid var(--hair); border-radius: .4rem; padding: .6rem .9rem .9rem; margin-bottom: 1rem; }
+.blockhead { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.blockhead .plain { padding: .4rem .3rem; }
+.blockrow .field:last-of-type { margin-bottom: 0; }
+.adders { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.adders button { padding: .5rem .9rem; }
+.letter { border: 1px solid var(--line); border-radius: .4rem; padding: 0 1.1rem 1rem; margin: 1rem 0; max-width: 37.5rem; border-top: 6px solid #c8102e; }
+.letterhead { display: flex; align-items: center; gap: .7rem; padding: .8rem 0; margin-bottom: 1.1rem; border-bottom: 1px solid var(--hair); font-size: 1.1rem; line-height: 1.25; }
+.letter h2 { color: var(--blue); }
+.letter figure { margin: 0 0 1.1rem; }
+.letter figure img { display: block; max-width: 100%; border-radius: .4rem; }
+.letter figcaption { color: var(--soft); font-size: .9rem; margin-top: .4rem; }
+.found { list-style: none; padding: 0; margin: 0 0 1rem; }
+.found li { margin: 0; padding: .5rem 0; border-top: 1px solid var(--hair); }
+.headrow .actions { margin: 0; }
 /* Member directory */
 .search { display: flex; flex-wrap: wrap; align-items: end; gap: 0 .8rem; }
 .search .field { flex: 1 1 14rem; }
@@ -248,3 +263,4 @@ span.face.small { display: flex; align-items: center; justify-content: center; c
 @media print { .noprint, nav, footer, .top, .notice, .warn, .minebox, .positions form { display: none !important; } html { font-size: 100%; } }
 input[type=file] { padding: .4rem; }
 ::file-selector-button { font: inherit; font-weight: 700; margin-right: .7rem; padding: .35rem .8rem; border: 2px solid var(--blue); border-radius: .4rem; background: #fff; color: var(--blue); cursor: pointer; }
+.blockrow .field input, .blockrow select { font-weight: 400; margin-top: .3rem; }

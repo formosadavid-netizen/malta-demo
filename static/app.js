@@ -53,11 +53,11 @@ window.addEventListener('pageshow', () => document.querySelectorAll('form').forE
 document.addEventListener('change', async (e) => {
   const area = e.target.type === 'file' && e.target.closest('[data-photo]');
   if (!area || !e.target.files[0]) return;
-  const save = area.closest('form').querySelector('button'), problem = area.querySelector('[data-problem]');
+  const save = area.closest('form').querySelector('.big'), problem = area.querySelector('[data-problem]');
   save.disabled = true;
   try {
     const picture = await createImageBitmap(e.target.files[0]);
-    const scale = Math.min(1, 640 / Math.max(picture.width, picture.height));
+    const scale = Math.min(1, (Number(area.dataset.size) || 640) / Math.max(picture.width, picture.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(picture.width * scale));
     canvas.height = Math.max(1, Math.round(picture.height * scale));
@@ -66,7 +66,7 @@ document.addEventListener('change', async (e) => {
     pen.fillRect(0, 0, canvas.width, canvas.height);
     pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
     const small = canvas.toDataURL('image/jpeg', 0.82);
-    area.querySelector('[name=photo]').value = small;
+    area.querySelector('[data-photo-out]').value = small;
     Object.assign(area.querySelector('[data-preview]'), { src: small, hidden: false });
     const off = area.querySelector('[name=photo_off]');
     if (off) off.checked = false;
@@ -76,4 +76,42 @@ document.addEventListener('change', async (e) => {
     problem.hidden = false;
   }
   save.disabled = false;
+});
+
+// Import page: read the chosen contacts file here and send its text. Older Excel files are not UTF-8.
+document.addEventListener('change', async (e) => {
+  const area = e.target.type === 'file' && e.target.closest('[data-csv]');
+  if (!area || !e.target.files[0]) return;
+  const next = area.closest('form').querySelector('.big'), box = area.querySelector('textarea'), problem = area.querySelector('[data-problem]');
+  next.disabled = true;
+  box.value = '';
+  try {
+    if (e.target.files[0].size > 4_000_000) throw new Error('That file is too large. Please export one list at a time.');
+    const bytes = await e.target.files[0].arrayBuffer();
+    try { box.value = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { box.value = new TextDecoder('windows-1252').decode(bytes); }
+    problem.hidden = true;
+  } catch (err) {
+    e.target.value = '';
+    problem.textContent = err.message.startsWith('That') ? err.message : 'That file could not be read. Please choose another.';
+    problem.hidden = false;
+  }
+  next.disabled = false;
+});
+
+// Writing a list email: add, move and remove its parts.
+document.addEventListener('click', (e) => {
+  const kind = e.target.dataset?.block, row = e.target.closest?.('.blockrow');
+  if (kind) {
+    const list = document.getElementById('blocks');
+    list.append(document.getElementById(`block-${kind}`).content.cloneNode(true));
+    const added = list.lastElementChild;
+    for (const el of added.querySelectorAll('[data-js]')) el.hidden = false;
+    added.querySelector('textarea, input:not([type=hidden])').focus();
+  } else if (row && e.target.matches('[data-up]')) {
+    row.previousElementSibling?.before(row);
+    e.target.focus();
+  } else if (row && e.target.matches('[data-drop]')) {
+    const used = [...row.querySelectorAll('textarea, input:not([type=hidden])')].some((f) => f.value.trim()) || row.querySelector('[name=b_pic]').value;
+    if (!used || confirm('Remove this part of your email?')) row.remove();
+  }
 });
